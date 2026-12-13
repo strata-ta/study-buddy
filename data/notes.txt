@@ -1,0 +1,58 @@
+Study Notes
+
+* OSI Model
+The OSI (Open Systems Interconnection) model describes networking in seven layers:
+1. Physical - transmits raw bits over a medium (cables, radio)
+2. Data Link - node-to-node delivery, MAC addresses, frames (Ethernet)
+3. Network - logical addressing and routing, IP addresses, packets
+4. Transport - end-to-end delivery, TCP and UDP, ports, segments
+5. Session - establishes, manages and terminates sessions
+6. Presentation - data translation, encoding, encryption
+7. Application - user-facing protocols such as HTTP, SMTP, DNS
+Mnemonic: "Please Do Not Throw Sausage Pizza Away".
+
+* TCP vs UDP
+TCP (Transmission Control Protocol) is connection-oriented: it performs a three-way
+handshake (SYN, SYN-ACK, ACK) before data flows, guarantees delivery and order via
+sequence numbers and retransmission, and applies flow and congestion control.
+Use it when reliability matters: web pages, file transfer, email.
+UDP (User Datagram Protocol) is connectionless: it sends datagrams with no handshake,
+no delivery guarantee and no ordering. It is faster and has lower overhead.
+Use it when speed matters more than perfect delivery: video streaming, gaming,
+voice calls, DNS lookups.
+
+* IP addressing
+An IPv4 address is 32 bits, usually written as four decimal octets (192.168.1.10).
+Private IPv4 ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. A subnet mask (or
+CIDR prefix like /24) splits the address into network and host parts. IPv6 uses
+128 bits written in hexadecimal groups (2001:db8::1) and removes the need for NAT
+in most designs. DHCP assigns addresses automatically; ARP maps IPv4 addresses to
+link-layer MAC addresses on a local network.
+
+* DNS
+DNS (Domain Name System) translates names such as example.com into IP addresses.
+Resolution walks from the root servers to top-level domain (.com) servers to the
+authoritative server for the zone. Common record types: A (IPv4 address), AAAA
+(IPv6 address), CNAME (alias), MX (mail server), TXT (free-form text used for
+verification). A resolver caches answers according to the record's TTL. Typical
+tool for querying DNS from the command line: nslookup or dig.
+
+* HTTP methods
+GET retrieves a resource and should not change server state. POST creates a new
+resource or submits data. PUT replaces a resource entirely; PATCH applies a
+partial update. DELETE removes a resource. Safe methods (GET, HEAD) can be cached;
+idempotent methods (GET, PUT, DELETE) leave the same result when repeated.
+Status codes: 2xx success, 3xx redirection, 4xx client error, 5xx server error.
+
+* TLS basics
+TLS encrypts traffic between client and server. The handshake negotiates a cipher
+suite, verifies the server certificate against a chain of trust, and derives shared
+session keys. Modern TLS versions (1.2, 1.3) use ephemeral key exchange so that
+recorded traffic cannot be decrypted later. TLS typically runs beneath HTTP
+(https://) but can protect other protocols such as SMTP as well.
+
+* Exam prep summary
+Focus areas listed in order of weight: TCP vs UDP (heavily tested), the OSI layer
+names and their responsibilities, subnetting with CIDR prefixes, and DNS record
+types. Recommended practice: trace a full request from browser to server naming
+each layer and protocol involved.
